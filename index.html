@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pythonia Game Maker Studio v7.0 — Canonical Continuity &amp; Elemental Edition</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/stage.css" />
+  <link rel="stylesheet" href="css/dock.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <span class="brand-badge">v7.0 Canonical</span>
+      <span class="brand-title">Pythonia Studio</span>
+      <span id="loopStatePill" class="loop-pill">1. DEVELOP</span>
+    </div>
+
+    <div class="vital-bars-strip" id="vitalBarsStrip">
+      <div class="vital-slot locked" id="hpSlot" title="Type hp = 100 in Module 8 to build the HP Bar!">
+        <span class="vital-label" style="color:#fb7185;">HP</span>
+        <div class="vital-track"><div class="vital-fill hp" id="hpFill" style="width:0%"></div></div>
+        <span class="vital-num" id="hpText">LOCKED</span>
+      </div>
+      <div class="vital-slot locked" id="mpSlot" title="Type mp = 80 in Module 8 to build the MP Bar!">
+        <span class="vital-label" style="color:#38bdf8;">MP</span>
+        <div class="vital-track"><div class="vital-fill mp" id="mpFill" style="width:0%"></div></div>
+        <span class="vital-num" id="mpText">LOCKED</span>
+      </div>
+      <div class="vital-slot locked" id="staminaSlot" title="Type stamina = 100 in Module 8 to build the Stamina Bar!">
+        <span class="vital-label" style="color:#34d399;">STAM</span>
+        <div class="vital-track"><div class="vital-fill stamina" id="staminaFill" style="width:0%"></div></div>
+        <span class="vital-num" id="staminaText">LOCKED</span>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="speed-group" title="Adjust Game & Animation Speed">
+        <button class="speed-btn" data-speed="0.5">0.5x</button>
+        <button class="speed-btn active" data-speed="0.75">0.75x</button>
+        <button class="speed-btn" data-speed="1.0">1.0x</button>
+      </div>
+      <button class="top-btn" id="toggleGridBtn" title="Toggle High-Contrast 16x8 Blueprint Grid">⌗ Grid: OFF</button>
+      <button class="top-btn" id="toggleSfxBtn" title="Toggle 16-bit Retro Sound Effects">🔊 SFX: ON</button>
+      <button class="top-btn" id="saveProgressBtn" title="Download portable .pythonia.json save file">💾 Save (.json)</button>
+      <input type="file" id="importJsonInput" accept=".json" style="display:none" />
+      <button class="top-btn" id="loadProgressBtn" title="Load a .pythonia.json save file">📂 Load (.json)</button>
+      <button class="top-btn gold" id="exportHtmlGameBtn" title="Export your game as a standalone playable .html file!">🎮 Export HTML</button>
+      <button class="top-btn gold" id="openToolboxModalBtn" title="Open Armory Shop, Keys, Grid &amp; Tools, and Vitals Log">🧰 Armory &amp; Tools</button>
+      <button class="top-btn gold" id="open120ModalBtn">Full Plan</button>
+      <button class="top-btn" id="teacherAuthBtn" title="Teacher Login to unlock Demo Auto-Type and Unlock All">🔒 Teacher</button>
+      <button class="top-btn teacher-protected locked" id="unlockSandboxBtn" disabled title="Locked — Click Teacher in the top menu to unlock">🔒 Unlock All</button>
+    </div>
+  </header>
+
+  <div class="middle-workspace">
+    <main class="stage-theater">
+      <canvas id="gameCanvas" width="1280" height="512"></canvas>
+
+      <div class="stage-hud-left">
+        <div class="hud-chip-row">
+          <div class="hud-chip">Hero: <strong id="hudArmorLabel">Not Spawned</strong></div>
+          <div class="hud-chip">Weapon: <strong id="hudWeaponLabel">Unarmed</strong></div>
+          <div class="hud-chip">Cell: <strong id="hudGridHover">Hover Stage (A1–P8)</strong></div>
+          <div class="hud-chip">Gold: <strong id="hudGoldLabel" style="color:#fbbf24;">0g</strong></div>
+        </div>
+      </div>
+
+      <div class="playtest-banner" id="playtestBanner">
+        <span id="bannerIcon">🌌</span>
+        <span id="bannerText">EMPTY VOID: Follow the high-contrast Mission Card on the right to build your world!</span>
+      </div>
+
+      <div class="stage-pad-right" id="stageArcadePad">
+        <div class="pad-row">
+          <button class="key-cap" data-key="a" title="Walk Left (A)">A</button>
+          <button class="key-cap" data-key="w" title="Climb Ladder Only (W)">W</button>
+          <button class="key-cap" data-key="s" title="Crouch / Crawl (S)">S</button>
+          <button class="key-cap" data-key="d" title="Walk Right (D)">D</button>
+          <button class="key-cap" data-key="space" title="Jump (Space)">SPACE</button>
+          <button class="key-cap" data-key="shift" title="Hold Shift + D to Sprint">SHIFT+D</button>
+          <button class="key-cap attack-p" data-key="p" title="Melee Attack (Key P)">P (Atk)</button>
+          <button class="key-cap" data-key="e" title="Elemental Magic (Key E)">E (Magic)</button>
+          <button class="key-cap" data-key="r" title="Ultimate AoE Magic (Key R)">R (Ult)</button>
+          <button class="key-cap" data-key="c" title="Collect Treasure &amp; Talk to NPC (Key C)">C (Loot/NPC)</button>
+        </div>
+        <div class="pad-row">
+          <span class="pad-group-label">🐾 String:</span>
+          <button class="key-cap" data-key="q" title="String Follow (Key Q)">Q (Follow)</button>
+          <button class="key-cap" data-key="f" title="String Sonic Bark Attack (Key F)">F (Pet Atk)</button>
+          <button class="key-cap" data-key="g" title="String Walk (Key G)">G (Walk)</button>
+          <button class="key-cap" data-key="h" title="String Run (Key H)">H (Run)</button>
+          <button class="key-cap" data-key="j" title="String Jump (Key J)">J (Jump)</button>
+          <button class="key-cap" data-key="k" title="String Dance (Key K)">K (Dance)</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="mission-sidebar" id="missionSidebar">
+      <div class="mission-card-header">
+        <span class="mission-badge" id="missionBadge">MISSION 1 • STEP 1</span>
+        <span class="mission-phase-tag" id="missionPhaseTag">Module 1 • World Grid</span>
+      </div>
+
+      <h2 class="mission-title" id="missionTitle">Step 1: Activate the 16×8 World Grid</h2>
+
+      <div class="mission-goal-box">
+        <div class="mission-box-label">🎯 GOAL</div>
+        <p class="mission-goal-text" id="missionGoalText">
+          Turn on the 16×8 grid (A–P, Rows 1–8) to place blocks accurately.
+        </p>
+      </div>
+
+      <div class="mission-tutorial-box">
+        <div class="mission-box-label">🐍 CODE GUIDE</div>
+        <div class="mission-tutorial-body" id="missionTutorialBody"></div>
+      </div>
+
+      <div class="mission-kai-coach">
+        <div class="kai-coach-header">💬 KAI'S TIP</div>
+        <p class="kai-coach-text" id="missionKaiQuote">
+          "Start with the blueprint grid! Type grid = (\"on\", \"16x8\") below!"
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bottom-dock">
+    <div class="dock-col-modules">
+      <div class="col-header">
+        <span>Modules (1–12)</span>
+        <span id="progressCountLabel">M1 / 12</span>
+      </div>
+      <div class="module-list-scroll" id="moduleListContainer"></div>
+    </div>
+
+    <div class="dock-col-typing">
+      <div class="step-strip" id="stepStripContainer"></div>
+      <div class="choice-chips-bar" id="choiceChipsBar"></div>
+
+      <div class="ghost-box-header">
+        <span class="ghost-prompt-title" id="stepPromptLabel">STEP 1 TYPE-GUIDE — TYPE THIS EXACT PYTHON LINE:</span>
+        <div style="display:flex; gap:6px;">
+          <button class="sub-btn teacher-protected locked" id="demoAutoTypeBtn" disabled style="padding:3px 8px; font-size:10.5px;" title="Locked — Click Teacher in the top menu to unlock">🔒 Demo Auto-Type</button>
+          <button class="sub-btn" id="clearLineBtn" style="padding:3px 8px; font-size:10.5px;">↺ Clear</button>
+        </div>
+      </div>
+
+      <div class="ghost-input-wrapper">
+        <div class="ghost-backdrop" id="ghostBackdrop"></div>
+        <input type="text" id="codeLineInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Python Code Type-Guide Input" />
+        <span class="match-pill" id="matchPercentPill">0% Match</span>
+      </div>
+
+      <div class="typing-footer">
+        <div class="hint-line" id="stepExplainText">💡 <strong>What happens:</strong> Turns on the high-contrast 16×8 blueprint grid!</div>
+        <div class="action-btns">
+          <button class="wire-btn" id="runWireBtn">▶ WIRE CODE (Enter)</button>
+          <button class="sub-btn" id="nextStepBtn">Next Step →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="teacherModal">
+    <div class="modal-window" style="width:min(420px, 92vw); height:auto; border-color:#fbbf24;">
+      <div class="modal-head">
+        <div>
+          <h2 style="font-size:16px; font-weight:900; color:#fff;">🔒 Teacher Mode Unlock</h2>
+          <p style="font-size:11.5px; color:#94a3b8;">Enter the teacher password to unlock Demo Auto-Type &amp; Unlock All.</p>
+        </div>
+        <button class="top-btn" id="closeTeacherModalBtn">✕</button>
+      </div>
+      <div style="padding:16px 18px; display:flex; flex-direction:column; gap:10px; background:#0b1021;">
+        <input type="password" id="teacherPasswordInput" autocomplete="off" placeholder="Enter teacher password..." style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid rgba(56,189,248,0.45); background:#050811; color:#fff; font-family:var(--font-mono); font-size:13px; outline:none;" />
+        <div id="teacherAuthError" style="min-height:16px; font-size:11.5px; font-weight:700; color:#fb7185;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="sub-btn" id="cancelTeacherModalBtn">Cancel</button>
+          <button class="wire-btn" id="submitTeacherPasswordBtn">🔓 Unlock Teacher Tools</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="toolboxModal">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div>
+          <h2 style="font-size:16px; font-weight:900; color:#fff;">Armory Shop, Keys, Grid &amp; Tools</h2>
+          <p style="font-size:11.5px; color:#94a3b8;">Click any gear or tool card to run its Python command on stage, or inspect wired keys and live vitals.</p>
+        </div>
+        <button class="top-btn" id="closeToolboxModalBtn">✕ Close</button>
+      </div>
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-tab="shop">Armory Shop</button>
+        <button class="drawer-tab" data-tab="keys">Keys (P/E/R/C)</button>
+        <button class="drawer-tab" data-tab="tools">Grid &amp; Tools</button>
+        <button class="drawer-tab" data-tab="stats">Vitals &amp; Log</button>
+      </div>
+      <div class="drawer-body" id="drawerBodyContent" style="padding:14px 18px;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="curriculum120Modal">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div>
+          <h2 style="font-size:16px; font-weight:900; color:#fff;">Pythonia Master Game-Maker Curriculum</h2>
+          <p style="font-size:11.5px; color:#94a3b8;">Click any module to load its Python steps and Mission Cards into the studio!</p>
+        </div>
+        <button class="top-btn" id="close120ModalBtn">✕ Close Browser</button>
+      </div>
+      <div class="world-tabs-bar" id="worldTabsBar"></div>
+      <div class="modal-grid" id="modal120Grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
