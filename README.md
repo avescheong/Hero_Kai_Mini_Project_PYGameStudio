@@ -1,5 +1,9 @@
 # 🗡️ Pythonia Game Maker Studio — Hero Kai Mini Project
 
+[![Release](https://img.shields.io/badge/release-v1.0.0-ffd285?style=flat-square&labelColor=0b1612)](https://github.com/avescheong/Hero_Kai_Mini_Project_PYGameStudio/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-8cf0bd?style=flat-square&labelColor=0b1612)](LICENSE)
+![Zero Dependencies](https://img.shields.io/badge/Stack-Pure%20HTML%20%2F%20CSS%20%2F%20JS-264035?style=flat-square&labelColor=0b1612)
+
 An interactive, browser-based **Python Game Maker Studio** designed to teach kids Python through instant visual creation. Every Python line a student types brings Hero Kai's 2D platformer world to life on the spot—helping young learners build confidence by seeing real code turn into playable characters, worlds, magic, pets, and boss battles in real time.
 
 > **Repository:** `https://github.com/avescheong/Hero_Kai_Mini_Project_PYGameStudio.git`  
@@ -94,6 +98,11 @@ To host online for students with zero setup, enable **GitHub Pages** on the `mai
 Hero_Kai_Mini_Project_PYGameStudio/
 ├── index.html                    # Main studio shell, stage canvas, Mission Card & modals
 ├── README.md                     # Studio guide & curriculum overview
+├── CHANGELOG.md                  # Versioned release notes (Keep a Changelog / SemVer)
+├── LICENSE                       # MIT License
+├── netlify.toml                  # Immutable /assets/* cache headers & SPA routing
+├── _redirects                    # Netlify SPA fallback rule
+├── .nojekyll                     # Clean GitHub Pages static hosting
 ├── css/
 │   ├── theme.css                 # Colors, top bar, vital meters & Teacher lock styling
 │   ├── stage.css                 # Game stage, HUD, arcade pad & high-contrast Mission Card
@@ -117,3 +126,16 @@ Hero_Kai_Mini_Project_PYGameStudio/
 │       └── dock.js               # Mission Card, coding dock, choice chips & modal views
 └── assets/                       # Optimized WebP sprite sheets for Kai, String, monsters & biomes
 ```
+
+---
+
+## 📦 Releases & Packaging
+
+- Versioned releases and changelogs follow [Keep a Changelog](CHANGELOG.md) and Semantic Versioning at https://github.com/avescheong/Hero_Kai_Mini_Project_PYGameStudio/releases.
+- Ready for zero-config static deployment on both **GitHub Pages** (`.nojekyll`) and **Netlify** (`netlify.toml`, `_redirects`).
+
+---
+
+## 📄 License
+
+This project is released under the [MIT License](LICENSE) — `Copyright (c) 2026 Cheong Hon Loong`.

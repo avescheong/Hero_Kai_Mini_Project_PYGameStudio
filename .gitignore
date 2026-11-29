@@ -4,3 +4,11 @@ Thumbs.db
 *.tmp
 *.bak
 .vscode/
+99_Archive*/
+99_ARCHIVE*/
+*.zip
+*.part_*
+*.pdf
+*.psd
+node_modules/
+__pycache__/
