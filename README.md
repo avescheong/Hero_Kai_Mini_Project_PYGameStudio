@@ -1,5 +1,7 @@
 # 🗡️ Pythonia Game Maker Studio — Hero Kai Mini Project
 
+> 🌐 **Part of the [avescheong Unified Ecosystem Hub](https://avescheong.github.io/GitHub_Aves_Cheong/)** — explore the live interactive map, 3D Cosmos, and all connected projects.
+
 [![Release](https://img.shields.io/badge/release-v1.0.0-ffd285?style=flat-square&labelColor=0b1612)](https://github.com/avescheong/Hero_Kai_Mini_Project_PYGameStudio/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8cf0bd?style=flat-square&labelColor=0b1612)](LICENSE)
 ![Zero Dependencies](https://img.shields.io/badge/Stack-Pure%20HTML%20%2F%20CSS%20%2F%20JS-264035?style=flat-square&labelColor=0b1612)
